@@ -4,10 +4,10 @@ const AnecdoteForm = () => {
 
   const actions = useAnecdotesActions()   
   
-  const addAnecdote = (e) => {    
+  const addAnecdote = async (e) => {    
     e.preventDefault()    
     const content = e.target.anecdote.value
-    actions.add({ content: content })
+    actions.add( content )
     e.target.reset()  
   }
 
