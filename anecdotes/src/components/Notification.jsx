@@ -1,16 +1,25 @@
+import { useNotification } from "../store"
+
 const Notification = () => {
+
+  const notification = useNotification()
+
   const style = {
     border: "solid",
     padding: 10,
     borderWidth: 1,
     marginBottom: 10,
   }
-
-  return (
-    <div style={style} data-testid="notification">
-      render here notification...
-    </div>
-  )
+  
+  if (notification === null) {
+    return null
+  } else {
+    return (
+      <div style={style} data-testid="notification">
+        {notification}
+      </div>
+    )
+  }
 }
 
 export default Notification
