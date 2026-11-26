@@ -5,6 +5,7 @@ import Filter from './components/Filter'
 import Notification from './components/Notification'
 import { useAnecdotesActions } from "./store"
 
+// App
 const App = () => {
 
   const { initialize } = useAnecdotesActions()
