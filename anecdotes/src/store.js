@@ -6,7 +6,6 @@ const useNotificationStore = create((set, get) => ({
   notification: null,
   actions: {
     setNotification: value => {
-      
       set(() => ({ notification: value }))
       setTimeout(() => {
         set(() => ({ notification: null }))
@@ -36,10 +35,23 @@ const useAnecdoteStore = create((set, get) => ({
         }))
         useNotificationStore.getState().actions.setNotification('You voted "'+ anecdote.content + '"')
     },
+    delete: async (id) => {
+        const anecdote = get().anecdotes.find(n => n.id === id)
+        const deleted =  await anecdoteService.deleteAnecdote(id)
+        if (deleted) {
+          set(state => ({
+            anecdotes: state.anecdotes.filter(n => n.id !== id )
+            .toSorted((a, b) => b.votes - a.votes)
+          }))
+       }
+        useNotificationStore.getState().actions.setNotification('You deleted "'+ anecdote.content + '"')
+    },
     setFilter: value => set(() => ({ filter: value })),
     initialize: async () => {
       const anecdotes = await anecdoteService.getAll()
-      set(() => ({ anecdotes }))
+      set(() => ({ 
+        anecdotes: anecdotes.toSorted((a, b) => b.votes - a.votes) 
+      }))
     }, 
   },
 }))
