@@ -72,3 +72,4 @@ export const useNotification = () => useNotificationStore((state) => state.notif
 export const useNotificationActions = () => useNotificationStore((state) => state.actions)
 export const useFilter = () => useAnecdoteStore((state) => state.filter)
 export const useAnecdotesActions = () => useAnecdoteStore((state) => state.actions)
+export default useAnecdoteStore
