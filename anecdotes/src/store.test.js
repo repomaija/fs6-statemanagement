@@ -31,4 +31,24 @@ describe('useAnecdoteActions', () => {
     const { result: anecdotesResult } = renderHook(() => useAnecdotes())
     expect(anecdotesResult.current).toEqual(mockAnecdotes)
   })
+
+  it('get anecdotes sorted by votes ', async () => {
+    const mockAnecdotes = [
+      { id: 1, content: 'Test1', votes: 0 },
+      { id: 2, content: 'Test2', votes: 2 },
+      { id: 3, content: 'Test3', votes: 1 }
+    ]
+    anecdoteService.getAll.mockResolvedValue(mockAnecdotes)
+
+    const { result: actionsResult } = renderHook(() => useAnecdotesActions())
+    const { result: anecdotesResult } = renderHook(() => useAnecdotes())
+    
+    await act(async () => {
+      await actionsResult.current.initialize()
+    })
+
+    const mockAnecdotesSorted = mockAnecdotes.toSorted((a, b) => b.votes - a.votes) 
+    expect(anecdotesResult.current).toEqual(mockAnecdotesSorted)
+  })
+
 })
