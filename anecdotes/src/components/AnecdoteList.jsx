@@ -20,7 +20,7 @@ const AnecdoteList = () => {
         <div key={anecdote.id}>
           <div>{anecdote.content}</div>
           <div>
-            has {anecdote.votes}
+            has <span data-testid="qty_votes">{anecdote.votes}</span>
             <button onClick={() => vote(anecdote.id)}>vote</button>
             {anecdote.votes === 0 &&
             <button onClick={() => deleteAnecdote(anecdote.id)}>delete</button>

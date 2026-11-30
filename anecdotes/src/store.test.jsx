@@ -86,3 +86,33 @@ describe('useAnecdotes filtering', () => {
     ).not.toBeInTheDocument()
   })
 })
+
+describe('votes', () => {
+  beforeEach( async () => {
+
+    const anecdotes = [
+    { id: 1, content: 'Test', votes: 0 },
+  ]
+    anecdoteService.getAll.mockResolvedValue(anecdotes)
+
+    const { result: actionsResult } = renderHook(() => useAnecdotesActions())
+    
+    await act(async () => {
+      await actionsResult.current.initialize()
+    })
+  })
+
+  it('voting increases the number of votes for an anecdote', async () => {
+    anecdoteService.update.mockResolvedValue({
+      id: 1,
+      content: 'Test',
+      votes: 1
+    })
+    
+    render(<App />)
+    const user = userEvent.setup()
+    const voteButton = screen.getByText('vote')
+    await user.click(voteButton)
+    expect(screen.getByTestId('qty_votes')).toHaveTextContent(1)
+  })
+})
