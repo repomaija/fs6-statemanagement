@@ -19,6 +19,10 @@ export const useAnecdotes = () => {
     onSuccess: (newAnecdote) => {
       const anecdotes = queryClient.getQueryData(['anecdotes'])
       queryClient.setQueryData(['anecdotes'], anecdotes.concat(newAnecdote))
+      notificationActions.setNotification('Anecdote \''+ newAnecdote.content+ '\' added')
+    },
+    onError: (error) => {
+      notificationActions.setNotification(error.message)
     }
   })
 
@@ -36,7 +40,6 @@ export const useAnecdotes = () => {
     error: result.error,
     addAnecdote: (content) => {
       newAnecdoteMutation.mutate({ content, votes: 0 })
-      notificationActions.setNotification('Anecdote \''+ content+ '\' added')
     },
     vote: (anecdote) => {
       updateAnecdoteMutation.mutate({ 
