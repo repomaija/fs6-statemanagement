@@ -19,7 +19,7 @@ export const useAnecdotes = () => {
     onSuccess: (newAnecdote) => {
       const anecdotes = queryClient.getQueryData(['anecdotes'])
       queryClient.setQueryData(['anecdotes'], anecdotes.concat(newAnecdote))
-      notificationActions.setNotification('Anecdote \''+ newAnecdote.content+ '\' added')
+      notificationActions.setNotification('Anecdote \''+ newAnecdote.content+ '\' created')
     },
     onError: (error) => {
       notificationActions.setNotification(error.message)
